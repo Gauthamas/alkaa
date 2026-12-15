@@ -5,6 +5,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Galvanizer command bar: voice input, asked on the first tap of the mic. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Galvanizer needs API 26; the app keeps its minSdk and attaches the bar only on 26+. -->
+    <uses-sdk tools:overrideLibrary="in.gauthama.galvanizer.android, in.gauthama.galvanizer.bar, in.gauthama.galvanizer.slm" />
 
     <application
         android:name=".AlkaaApp"
