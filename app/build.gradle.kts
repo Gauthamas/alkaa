@@ -9,6 +9,13 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
+repositories {
+    // Galvanizer is published only to the local Maven repository so far.
+    mavenLocal {
+        content { includeGroup("in.gauthama.galvanizer") }
+    }
+}
+
 android {
     compileSdk {
         applySdkVersion(libs.versions.android.sdk.compile.get())
@@ -87,6 +94,18 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.appcompat)
     implementation(libs.koin.core)
+
+    // Galvanizer command bar. The project modules below are already in the APK through
+    // :shared; the bar's actions call them directly.
+    implementation(libs.galvanizer.android)
+    implementation(projects.domain)
+    implementation(projects.features.alarmApi)
+    implementation(projects.libraries.permission)
+    implementation(libs.kotlinx.datetime)
+
+    testImplementation(libs.test.junit)
+
+    androidTestImplementation(libs.test.junit4.android)
 }
 
 fun readProperties(propertiesFile: File) = Properties().apply {
